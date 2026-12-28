@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ISA FC - Road to the World Cup</title>
+
+<style>
+body {
+    background: #102e25;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    color: gold;
+}
+
+canvas {
+    background: #25864b;
+    border: 4px solid white;
+    max-width: 95%;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚽ ISA FC ⚽</h1>
+<h2>Road to the World Cup</h2>
+<p>Happy 6th Birthday, Champion!</p>
+
+<canvas id="game" width="800" height="450"></canvas>
+
+<p>Use your arrow keys to move Isa!</p>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const player = {
+    x: 150,
+    y: 225,
+    radius: 20,
+    speed: 5
+};
+
+const keys = {};
+
+window.addEventListener("keydown", e => {
+    if (e.key.startsWith("Arrow")) e.preventDefault();
+    keys[e.key] = true;
+});
+
+window.addEventListener("keyup", e => {
+    keys[e.key] = false;
+});
+
+function drawField() {
+    ctx.fillStyle = "#25864b";
+    ctx.fillRect(0, 0, 800, 450);
+
+    for (let i = 0; i < 800; i += 100) {
+        ctx.fillStyle = "#2d9453";
+        ctx.fillRect(i, 0, 50, 450);
+    }
+
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(20, 20, 760, 410);
+
+    ctx.beginPath();
+    ctx.moveTo(400, 20);
+    ctx.lineTo(400, 430);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(400, 225, 65, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeRect(20, 125, 110, 200);
+    ctx.strokeRect(670, 125, 110, 200);
+
+    ctx.strokeRect(0, 175, 20, 100);
+    ctx.strokeRect(780, 175, 20, 100);
+}
+
+function movePlayer() {
+    if (keys.ArrowUp) player.y -= player.speed;
+    if (keys.ArrowDown) player.y += player.speed;
+    if (keys.ArrowLeft) player.x -= player.speed;
+    if (keys.ArrowRight) player.x += player.speed;
+
+    player.x = Math.max(40, Math.min(760, player.x));
+    player.y = Math.max(40, Math.min(410, player.y));
+}
+
+function drawPlayer() {
+    ctx.beginPath();
+    ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+    ctx.fillStyle = "#2463eb";
+    ctx.fill();
+    ctx.strokeStyle = "white";
+    ctx.stroke();
+
+    ctx.fillStyle = "white";
+    ctx.font = "bold 20px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("6", player.x, player.y + 7);
+}
+
+function drawBall() {
+    ctx.beginPath();
+    ctx.arc(400, 225, 10, 0, Math.PI * 2);
+    ctx.fillStyle = "white";
+    ctx.fill();
+    ctx.strokeStyle = "black";
+    ctx.stroke();
+}
+
+function gameLoop() {
+    movePlayer();
+    drawField();
+    drawBall();
+    drawPlayer();
+
+    requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+</script>
+
+</body>
+</html>
